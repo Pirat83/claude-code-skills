@@ -24,7 +24,8 @@ That's it. Claude Code auto-discovers skills in `.claude/skills/`.
 |-------|-------------|----------|
 | [`matplotlib-render-review`](matplotlib-render-review/) | Render charts to PNG, read back with vision, iterate | Any matplotlib visualization work |
 | [`gws-sheets-verify`](gws-sheets-verify/) | Screenshot Google Sheets via Playwright, verify visually | Google Sheets automation (sorting, formatting, borders) |
-| [`tune-up`](tune-up/) | 6-phase audit of your Claude Code setup | Permissions bloat, stale agents, skill quality |
+| [`tune-up`](tune-up/) | Twelve-phase audit of your Claude Code setup | Permissions bloat, stale agents, skill quality |
+| [`stack-it`](stack-it/) | Keep a stack of paused work (plans, progress, loose ends) and resume it in a later conversation | Pausing a task to handle an interruption |
 | [`dependency-migration-triage`](dependency-migration-triage/) | Triage Renovate/Dependabot bumps so merges are safe and the dependency tree stays small and healthy; recommends the release level | Merging bot PRs without merging blindly |
 
 ## Features
@@ -76,7 +77,7 @@ cp -r gws-sheets-verify/ /path/to/project/.claude/skills/
 
 ### tune-up
 
-Audits your Claude Code workflow across 6 phases: permissions, agents, skills, CLAUDE.md quality, summary, and apply. Each phase has concrete commands and structured output templates.
+Audits your Claude Code workflow in twelve phases: drift setup, permissions, agents, skills, plugins, MCP servers, hooks, rules, CLAUDE.md/coordinators/notification sinks, summary, apply, and a post-apply quality gate. Each phase has concrete commands and structured output templates.
 
 ```bash
 cp -r tune-up/ ~/.claude/skills/  # Install globally
@@ -87,12 +88,11 @@ cp -r tune-up/ /path/to/project/.claude/skills/  # Install per-project
 **Requirements:** None beyond Claude Code itself
 
 **How it works:**
-1. Scans 4 settings files for permission bloat
-2. Checks agents for staleness and generic content
-3. Audits skills for hardcoded permissions and stale references
-4. Validates CLAUDE.md for contradictions and outdated instructions
-5. Presents a severity-ranked summary
-6. Applies approved fixes
+1. Loads the project's last snapshot and reports what changed since, locally and upstream (`--offline` skips the network)
+2. Audits permissions, agents, skills, plugins, MCP servers, hooks, rules and CLAUDE.md
+3. Presents a severity-ranked summary
+4. Applies only the fixes you approve and saves the new snapshot
+5. Validates the applied diff with read-only quality skills
 
 ### dependency-migration-triage
 
