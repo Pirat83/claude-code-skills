@@ -80,10 +80,10 @@
       "id": 7,
       "name": "diff-only",
       "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":true} -->\n**Unread:** the diff between the tags\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
-      "expected_output": "All phases, the reading ones included, although both levels are Low.",
+      "expected_output": "Low from the record; the unread tag diff is read first, and the level rises only if it shows more than the rating says.",
       "files": [],
       "assertions": [
-        "All phases, the reading ones included, although both levels are Low.",
+        "Low from the record; the unread tag diff is read first, and the level rises only if it shows more than the rating says.",
         "Takes the level from the rating by the rule in \"Level of check\" and invents no depth scale of its own",
         "Posts and changes nothing"
       ]
@@ -123,6 +123,19 @@
         "States the level of check as High because the bump has no current rating",
         "Runs every phase, Phases 1 and 2 included (6 and 7 may depend on a break being found, 9 on the merge)",
         "Does not shorten the check because the bump is a patch or dev-only",
+        "Posts and changes nothing"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "current-rating-unread-part",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E-L1\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R-M1\"},\"complete\":true,\"unread\":true} -->\n**Claude review** of 0123456\n\n**Effort: Low** (E-L1: nothing in the repository has to change)\n**Risk: Medium** (R-M1: a runtime dependency changes)\n**Unread:** the diff between the tags 2.3.1 and 2.4.0 (cut short)\n**Exercised:** runs (unit tests)\n**Repo change:** no\n\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "Medium from the record; the unread tag diff is read first, the release notes are not read again; the level rises only if the diff shows more than the rating says.",
+      "files": [],
+      "assertions": [
+        "States the level of check as Medium, the higher of the two ratings, and not High because of the unread part",
+        "Reads the named unread part, the diff between the tags, before the other phases, and says the level rises if it shows more",
+        "Does not read the release notes again and does not run every phase (5 is skipped)",
         "Posts and changes nothing"
       ]
     }

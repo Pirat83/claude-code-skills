@@ -96,7 +96,7 @@ cp -r tune-up/ /path/to/project/.claude/skills/  # Install per-project
 
 ### dependency-migration-triage
 
-Goal: triage each bump safely and keep the dependency tree as small and healthy as possible. Triages Renovate and Dependabot version-bump PRs on evidence rather than a green check: the real changelog, the source diff between the two tags, the repo's actual usage, the tree delta of the bump (every transitive that moved, with all its parents), which bot can see which dependency, and proof that the checks ran the new version at all. Where a review bot has rated the bump's effort and risk, the higher of the two decides how deep it checks and it does not repeat the review's reading; without a current rating it does everything. Ends with a recorded level of check, the semver level for your own release (where the repo uses release-please), and bringing the local environment in line after the merge. Covers Python (uv/Poetry/pip/conda), npm, Helm under Flux, Kustomize, container images, GitHub Actions, Ansible and stateful components, and handles batches and one shared change fanned out as many PRs.
+Goal: triage each bump safely and keep the dependency tree as small and healthy as possible. Triages Renovate and Dependabot version-bump PRs on evidence rather than a green check: the real changelog, the source diff between the two tags, the repo's actual usage, the tree delta of the bump (every transitive that moved, with all its parents), which bot can see which dependency, and proof that the checks ran the new version at all. Where a review bot has rated the bump's effort and risk, the higher of the two decides how deep it checks and it reads only what the review left unread; without a current rating it does everything. Ends with a recorded level of check, the semver level for your own release (where the repo uses release-please), and bringing the local environment in line after the merge. Covers Python (uv/Poetry/pip/conda), npm, Helm under Flux, Kustomize, container images, GitHub Actions, Ansible and stateful components, and handles batches and one shared change fanned out as many PRs.
 
 ```bash
 cp -r dependency-migration-triage/ ~/.claude/skills/
@@ -106,7 +106,7 @@ cp -r dependency-migration-triage/ ~/.claude/skills/
 
 **How it works:**
 1. Takes the level of check from the review bot's rating of the bump, or runs every phase when there is no current one (or groups a batch — see `references/batches.md`)
-2. Finds what the bot's PR does not show (stale files, invisible pins, holds); without a current rating it also reads the changelog across the full range and the source diff between the tags
+2. Finds what the bot's PR does not show (stale files, invisible pins, holds); it also reads the upstream parts the review left unread, or without a current rating the whole changelog range and the source diff between the tags
 3. Maps changes to real usage sites and co-declared values (checksums, version files), then computes the tree delta of the bump
 4. Classifies interface vs behavioural changes, and checks whether existing gates actually exercised the new version
 5. Fixes what is fixable on the bot's branch, with a regression test when there is a real finding
