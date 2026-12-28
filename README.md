@@ -105,14 +105,14 @@ cp -r dependency-migration-triage/ ~/.claude/skills/
 **Requirements:** `gh` CLI authenticated; ecosystem tools as needed (`helm` or `podman`, `uv`, `npm`)
 
 **How it works:**
-1. Identifies the bump (or groups a batch — see `references/batches.md`)
-2. Reads the changelog across the full range, then the source diff between the tags
+1. Takes the level of check from the review bot's rating of the bump, or runs every phase when there is no current one (or groups a batch — see `references/batches.md`)
+2. Finds what the bot's PR does not show (stale files, invisible pins, holds); without a current rating it also reads the changelog across the full range and the source diff between the tags
 3. Maps changes to real usage sites and co-declared values (checksums, version files), then computes the tree delta of the bump
 4. Classifies interface vs behavioural changes, and checks whether existing gates actually exercised the new version
 5. Fixes what is fixable on the bot's branch, with a regression test when there is a real finding
-6. Reports on the PR with evidence tiers, a triage level and the release level, then returns after the merge to settle what could not be verified before it and to bring the local environment in line
+6. Reports on the PR with evidence tiers, the level of check and the release level, then returns after the merge to settle what could not be verified before it and to bring the local environment in line
 
-Evals live in `dependency-migration-triage/evals/evals.json` (no-post cases pinned to real PRs and SHAs).
+Evals live in `dependency-migration-triage/evals/evals.json` (no-post cases).
 
 ## Contributing
 

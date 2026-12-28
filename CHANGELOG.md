@@ -3,7 +3,11 @@
 ## Unreleased
 
 ### Changed
-- `dependency-migration-triage`: the level of check comes from the bump's effort and risk rating by a review bot (the higher of the two); the light/standard/deep table is gone, and an unrated or unread bump runs every phase.
+- `dependency-migration-triage`: the level of check comes from the bump's effort and risk rating by a review bot (the higher of the two); the light/standard/deep table is gone. The rating counts only from the record right after the review's marker, on the pull request's current head; without one, or when the review was incomplete or left something unread, every phase runs.
+- `dependency-migration-triage`: every rated bump still gets the checks no bot or review does (stale file, governing lockfile, bot visibility, held and late bumps).
+
+### Removed
+- `dependency-migration-triage`: identifying the bump and listing the open and pending updates (the bot's pull request and dashboard show them), and reading the release notes of a bump a review has read and rated.
 
 ### Added
 - `dependency-migration-triage`: goal "triage each bump safely and keep the dependency tree as small and healthy as possible":
@@ -11,9 +15,9 @@
   - bot visibility (Renovate / Dependabot / invisible to both), holds and labels; `references/bots.md`
   - semver release level for the user's own project and the release-please recipe; `references/releases.md`
   - local environment follows the merge; `references/local-env.md`, case study 8
-  - recorded triage level for every merged PR; merge intent and alerts trigger the skill
+  - recorded level of check for every merged PR; merge intent and alerts trigger the skill
   - Poetry, Kustomize, CRD and Ansible coverage in `references/ecosystems.md`
-  - `evals/evals.json`: 8 no-post cases pinned to real PRs, plus trigger cases
+  - `evals/evals.json`: 10 no-post cases, plus trigger cases
 - `dependency-migration-triage` (ea24e75): batches, bot mechanics, case studies 5-7
 
 ## v1.0.0 (2026-04-09)

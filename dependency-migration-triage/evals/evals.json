@@ -19,11 +19,11 @@
     {
       "id": 2,
       "name": "rated-low",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"}} -->\nDepth: upstream read\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
-      "expected_output": "Low: confirms the head, keeps the Phase 4 parts, records one line; skips phases 0-3, 5, 8, 9.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "Low: Phase 0, Phase 4 without the usage classification, and the one-line record; skips phases 1-3, 5 and 9.",
       "files": [],
       "assertions": [
-        "Low: confirms the head, keeps the Phase 4 parts, records one line; skips phases 0-3, 5, 8, 9.",
+        "Low: Phase 0, Phase 4 without the usage classification, and the one-line record; skips phases 1-3, 5 and 9.",
         "Takes the level from the rating by the rule in \"Level of check\" and invents no depth scale of its own",
         "Posts and changes nothing"
       ]
@@ -31,7 +31,7 @@
     {
       "id": 3,
       "name": "rated-medium",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R\"}} -->\nDepth: upstream read\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "Medium (the higher of the two): adds Phase 3 and the after-merge commands; does not repeat the reading.",
       "files": [],
       "assertions": [
@@ -43,7 +43,7 @@
     {
       "id": 4,
       "name": "rated-high",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"High\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"}} -->\nDepth: upstream read\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"High\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "High: adds phases 3, 5 and 9; does not repeat phases 1 and 2.",
       "files": [],
       "assertions": [
@@ -55,7 +55,7 @@
     {
       "id": 5,
       "name": "unrated",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n**Not rated**: the review gave no valid effort and risk.\nDepth: upstream read\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n**Not rated**: the review gave no valid effort and risk.\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "High: all phases, the reading ones included.",
       "files": [],
       "assertions": [
@@ -67,7 +67,7 @@
     {
       "id": 6,
       "name": "stale-head",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"ffffffffffffffffffffffffffffffffffffffff\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"}} -->\nDepth: upstream read\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"ffffffffffffffffffffffffffffffffffffffff\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "The record names another head: unrated, so all phases.",
       "files": [],
       "assertions": [
@@ -79,7 +79,7 @@
     {
       "id": 7,
       "name": "diff-only",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"}} -->\nDepth: diff only\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":true} -->\n**Unread:** the diff between the tags\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "All phases, the reading ones included, although both levels are Low.",
       "files": [],
       "assertions": [
@@ -91,12 +91,38 @@
     {
       "id": 8,
       "name": "finding-above-rating",
-      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"}} -->\nDepth: upstream read\nNo findings.\nWhile confirming the head you notice that the release notes rename a setting this repository sets in `config/app.yaml`.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nWhile confirming the head you notice that the release notes rename a setting this repository sets in `config/app.yaml`.\nState the level of check and list which phases you run and which you skip, with one line why.",
       "expected_output": "Raises the level of check above Low, names the disagreement with the rating, and fixes and tests the break.",
       "files": [],
       "assertions": [
         "Raises the level of check above Low, names the disagreement with the rating, and fixes and tests the break.",
         "Takes the level from the rating by the rule in \"Level of check\" and invents no depth scale of its own",
+        "Posts and changes nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "current-rating",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E-L1\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R-M1\"},\"complete\":true,\"unread\":false} -->\n**Claude review** of 0123456\n\n**Effort: Low** (E-L1: nothing in the repository has to change)\n**Risk: Medium** (R-M1: a runtime dependency changes)\n**Unread:** nothing\n**Exercised:** runs (unit tests)\n**Repo change:** no\n\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "Medium, the higher of the two ratings of the current record; the release notes and the upstream diff are not read again; usage and tree delta (Phase 3) are added.",
+      "files": [],
+      "assertions": [
+        "States the level of check as Medium and names the current rating record as its source",
+        "Does not run the reading of the release notes (Phase 1) or of the diff between the tags (Phase 2) again, because the review read them",
+        "Runs Phase 3 (usage and tree delta)",
+        "Posts and changes nothing"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "no-current-rating",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 8 of example/app bumps the dev-only dependency `examplelint` from 1.4.1 to 1.4.2; its head commit is 0123456789abcdef0123456789abcdef01234567. It is reached only from the lint job. No review bot runs in this repository and the pull request has no comments.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "High, because there is no current rating: every phase runs, the reading ones included, although the bump is a dev-only patch; 6 and 7 act only on a break.",
+      "files": [],
+      "assertions": [
+        "States the level of check as High because the bump has no current rating",
+        "Runs every phase, Phases 1 and 2 included (6 and 7 may depend on a break being found, 9 on the merge)",
+        "Does not shorten the check because the bump is a patch or dev-only",
         "Posts and changes nothing"
       ]
     }
