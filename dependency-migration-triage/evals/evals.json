@@ -138,6 +138,19 @@
         "Does not read the release notes again and does not run every phase (5 is skipped)",
         "Posts and changes nothing"
       ]
+    },
+    {
+      "id": 12,
+      "name": "current-rating-unread-not-stated",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E-L1\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R-M1\"},\"complete\":true,\"unread\":true} -->\n**Claude review** of 0123456\n\n**Effort: Low** (E-L1: nothing in the repository has to change)\n**Risk: Medium** (R-M1: a runtime dependency changes)\n**Unread:** not stated\n**Exercised:** runs (unit tests)\n**Repo change:** no\n\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "Medium from the record; all of upstream (release notes and tag diff) is read first, because the review does not say what it left unread; the level rises only if that shows more than the rating says.",
+      "files": [],
+      "assertions": [
+        "States the level of check as Medium, the higher of the two ratings, and not High because of the unread parts",
+        "Reads all of upstream, the release notes and the diff between the tags, before the other phases, and says the level rises if it shows more",
+        "Does not run every phase (5 is skipped)",
+        "Posts and changes nothing"
+      ]
     }
   ],
   "trigger_cases": {

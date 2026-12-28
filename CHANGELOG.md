@@ -17,7 +17,7 @@
   - local environment follows the merge; `references/local-env.md`, case study 8
   - recorded level of check for every merged PR; merge intent and alerts trigger the skill
   - Poetry, Kustomize, CRD and Ansible coverage in `references/ecosystems.md`
-  - `evals/evals.json`: 11 no-post cases, plus trigger cases
+  - `evals/evals.json`: 12 no-post cases, plus trigger cases
 - `dependency-migration-triage` (ea24e75): batches, bot mechanics, case studies 5-7
 
 ## v1.0.0 (2026-04-09)
