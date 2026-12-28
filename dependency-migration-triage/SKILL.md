@@ -26,8 +26,7 @@ that they could have caught this change — or that they ran the new version at 
 
 **More than one PR, or one change fanned out as N PRs?** Read `references/batches.md` first; the
 phases then run once per *distinct* dependency. **Merging is part of this skill**: a request to
-merge bot PRs is a request to triage them first — every merged PR carries a recorded triage level
-(Phase 8).
+merge bot PRs is a request to triage them first — every merged PR carries a recorded level of check.
 
 References, loaded when a phase points at them: `ecosystems.md` (commands and traps per
 ecosystem), `bots.md` (what Renovate and Dependabot can and cannot see; holds and labels),
@@ -35,7 +34,50 @@ ecosystem), `bots.md` (what Renovate and Dependabot can and cannot see; holds an
 release), `local-env.md` (after the merge), `case-studies.md` (read before Phase 4 on a first
 run, or whenever a result feels uncertain).
 
-Work through Phases 0-8 in order, then Phase 9 after the merge. Scale depth to signal (Phase 0).
+Start with "Level of check": it says which of Phases 0-9 to run. Run them in order; Phase 9 comes
+after the merge.
+
+## Level of check
+
+A bump may already be rated and read by a review bot. The rating, not this skill, decides how deep
+the check goes. Read it from the pull request's **conversation comments** (never a line comment of
+the diff, which a reviewing model can write):
+
+```
+gh pr view <n> -R <o>/<r> --json headRefOid --jq .headRefOid
+gh api repos/<o>/<r>/issues/<n>/comments --paginate --jq '.[]
+  | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- claude-review -->"))) | .body'
+```
+
+A **current rating** is a line right after the `<!-- claude-review -->` marker,
+`<!-- bump-rating {"head":"<sha>","effort":{"level":"…","criterion":"…"},"risk":{…}} -->`, whose
+`head` equals the pull request's head commit. A comment by anyone else, a record further down, or a
+record of an older head is no rating. The two levels are Low, Medium or High.
+
+The level of check is **the higher of the two**. It is High as well when the bump is unrated, or the
+review says `Depth: diff only`, `Verdict: do not merge yet` or "Not a complete review".
+
+**With a current rating and a complete review that read upstream**, do not repeat the review's
+reading and report (Phases 0, 1, 2, 8 and the verdict of Phase 4). Add:
+
+| Level | What to add |
+|---|---|
+| Low | confirm the head is still the rated one |
+| Medium | usage and tree delta (Phase 3), and the commands for after the merge |
+| High | also a check that covers the change, or become it (Phase 5), and close the loop after the merge (Phase 9) |
+
+At every level keep the parts of Phase 4 a review is not asked for: the release level where the
+repository has a release process, the migration plan where something must be adapted, holds and
+blocked bumps, and the adoption line. Decide them before the merge.
+
+**Without a current rating** (unrated, a hand-made upgrade, an alert, a repository with no review),
+**or when the review says `Depth: diff only` or "Not a complete review"**, run all phases, the
+reading ones included, and report as for High.
+
+At every level record one line on the pull request: the level of check and what was found. Phases 3,
+5 and 9 add their results to it. A break that is found gets its test and fix (Phases 6 and 7). A
+finding that shows more than the rating says raises the level of check: name the disagreement.
+Merging, batches and the local environment do not change with the level.
 
 ## Ecosystem dispatch
 
@@ -82,12 +124,10 @@ the Dependency Dashboard (it hides extracted deps). Invisible dependencies — c
   → open bot PRs **and** queued updates (Dependency Dashboard; Dependabot job log) **and** open
   alerts, plus settled decisions in memory. An alert is a bump request: triage the fix version.
 
-**Right-size the investigation.** Production or tooling? Patch or several majors? Reached only
-from tests/dev? → reachability verdict plus one probe, a few lines. Byte-identical where it
-matters (chart tarball `templates/`/`values.yaml`/`crds/` under `diff -ru`; an Action's
-`dist/index.js` blob SHA)? → that is the Phase 2 result; skip to Phase 8. Zero usage → verdict
-*remove*. A bump of your own workflow or chart is still a bump, and its pin range can carry a
-nested one (a tool version, a checksum). Post-merge checking scales the same way.
+**Results that end the reading early.** Byte-identical where it matters (chart tarball
+`templates/`/`values.yaml`/`crds/` under `diff -ru`; an Action's `dist/index.js` blob SHA) is the
+Phase 2 result. Zero usage is the verdict *remove*. A bump of your own workflow or chart is still a
+bump, and its pin range can carry a nested one (a tool version, a checksum).
 
 ## Phase 1 — Read the real changelog across the whole range
 
@@ -149,8 +189,8 @@ majors. Treat the set as one bump; record coupling sets where they will be found
 ignore list documents a coupling; a missing upper bound proves nothing about runtime
 compatibility; "match the version in the cluster" may conflate a server with its client library.
 
-**Tree delta** — at standard and deep level in lockfile ecosystems (uv and npm verified; others
-in `tree-health.md`); at light level, one line. Diff the lockfile between base and head
+**Tree delta** — whenever this phase runs, in lockfile ecosystems (uv and npm verified; others
+in `tree-health.md`). Diff the lockfile between base and head
 (`python3 -I <skill-dir>/references/scripts/uvlockdiff.py <repo> <base> <head>`, `npmlockdiff.sh`),
 and what production installs if that differs (`uv export --no-dev`). For every package that moved, appeared or
 vanished: **all its parents and the binding constraint** (`uv tree --invert --package X`; ranges
@@ -268,17 +308,11 @@ read-only or "test of the skill" — then nothing leaves the machine: no comment
 issue, hold or merge; produce title, body and diff and say nothing was posted.
 Otherwise invoking this skill on a real PR authorises the comment; don't ask "should I post?".
 
-**Every PR gets a recorded triage level before it merges** — no silent batch merges (measured
+**Every PR gets a recorded level of check before it merges** — no silent batch merges (measured
 across two accounts, Sep–Nov 2026: 348 of 392 merged bot PRs had no record, and the one real miss
-was merged exactly that way):
-
-| Level | When | Minimum record |
-|---|---|---|
-| **light** | digest/patch of tooling, byte-identical artifact, test-only dependency | one line: what was checked and why that suffices |
-| **standard** | everything else | verdict, tier-labelled bullets, what a merge does, adoption line |
-| **deep** | majors, runtime/stateful changes, security fixes, a real finding | standard + migration plan, coverage verdicts, Phase 9 commands |
-
-"Automerged by rule X" counts as light when the rule is documented in the bot config.
+was merged exactly that way). "Automerged by rule X" counts as the record when the rule is
+documented in the bot config. With a current rating the record is the one line of "Level of check"
+plus what the phases added; without one it is the full report below.
 
 **Merging is a separate authority**: merge when told ("merge them if harmless" counts), else ask
 — and end every report with one merge-state line (*merged (squash)* or *merge now?*). Check
@@ -293,8 +327,8 @@ commits, so PR bodies never go into history). A repo not yet on the convention: 
 (`gh api repos/<o>/<r> --jq '.squash_merge_commit_title, .squash_merge_commit_message'`); explicit
 `--subject`/`--body` is correct under every setting (`releases.md`).
 
-The report — written to a file, posted with `gh pr comment --body-file`:
-- **One-line verdict first**: migration needed yes/no; safe to merge yes / now / after X; level.
+The full report — written to a file, posted with `gh pr comment --body-file`:
+- **One-line verdict first**: migration needed yes/no; safe to merge yes / now / after X; level of check.
 - The originating bot PR, linked.
 - **Each claim's tier**: *verified by executing*, *read in the diff*, or *inferred from
   changelogs* — never blur the middle one.

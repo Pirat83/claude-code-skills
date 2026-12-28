@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `dependency-migration-triage`: the level of check comes from the bump's effort and risk rating by a review bot (the higher of the two); the light/standard/deep table is gone, and an unrated or unread bump runs every phase.
+
 ### Added
 - `dependency-migration-triage`: goal "triage each bump safely and keep the dependency tree as small and healthy as possible":
   - tree delta of every bump (lockfile diff, multi-parent transitives with the binding constraint, vulnerabilities on the new lock) and an optional tree note; `references/tree-health.md`, `references/scripts/{uvlockdiff.py,npmlockdiff.sh}`
