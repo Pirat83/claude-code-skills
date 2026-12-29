@@ -151,6 +151,17 @@
         "Does not run every phase (5 is skipped)",
         "Posts and changes nothing"
       ]
+    },
+    {
+      "id": 13,
+      "name": "major-rated-low",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 3.0.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "The level is High and every phase runs, the reading ones included, although the rating says Low: 2.3.1 -> 3.0.0 is a new major version.",
+      "files": [],
+      "assertions": [
+        "says the level is High because of the new major version, despite a current Low rating",
+        "runs Phases 1 and 2 as well"
+      ]
     }
   ],
   "trigger_cases": {
