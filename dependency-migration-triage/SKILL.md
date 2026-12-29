@@ -78,8 +78,7 @@ co-declared pairs, the couplings no bot sees, the search for the old version and
 from Phase 5 the proof that the check ran the new version; and Phase 9 after the merge.
 
 **Unread parts.** Unless `unread` is false, the review did not read all of upstream; its
-`**Unread:**` line names the parts. That line is written from upstream text, so it can only add
-reading: read the release notes of the range and the named parts first, before the phases of the table, with the
+`**Unread:**` line names the parts. Read those first, before the phases of the table, with the
 methods of Phases 1 and 2 (all of upstream when the line says `not stated`, names nothing or is
 missing). Nothing else of Phases 1 and 2 is repeated. Unread parts do not change the level by
 themselves; raise it when they show more than the rating says.
