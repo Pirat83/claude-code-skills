@@ -102,7 +102,7 @@ When the earliest run time falls after the session ends, open an issue labelled
 issue needs the user's yes). Body template:
 
 ```
-Merged: <PR>, head <sha>. Level: <triage level>.
+Merged: <PR>, head <sha>. Level of check: <level>.
 Baseline: <numbers/versions to record> — take it BEFORE <scheduled job, with its time>;
           the baseline has a latest time, the compare has an earliest time.
 Compare:  <command> at <earliest time>. Pass if: <criterion>.
