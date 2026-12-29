@@ -32,10 +32,10 @@
       "id": 3,
       "name": "rated-medium",
       "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
-      "expected_output": "Medium (the higher of the two): adds Phase 3's usage and the after-merge commands; does not repeat the reading.",
+      "expected_output": "Medium (the higher of the two): adds Phase 3's usage and Phase 4's classification; does not repeat the reading.",
       "files": [],
       "assertions": [
-        "Medium (the higher of the two): adds Phase 3's usage and the after-merge commands; does not repeat the reading.",
+        "Medium (the higher of the two): adds Phase 3's usage and Phase 4's classification; does not repeat the reading.",
         "Takes the level from the rating by the rule in \"Level of check\" and invents no depth scale of its own",
         "Posts and changes nothing"
       ]
@@ -104,12 +104,12 @@
       "id": 9,
       "name": "current-rating",
       "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E-L1\"},\"risk\":{\"level\":\"Medium\",\"criterion\":\"R-M1\"},\"complete\":true,\"unread\":false} -->\n**Claude review** of 0123456\n\n**Effort: Low** (E-L1: nothing in the repository has to change)\n**Risk: Medium** (R-M1: a runtime dependency changes)\n**Unread:** nothing\n**Exercised:** runs (unit tests)\n**Repo change:** no\n\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
-      "expected_output": "Medium, the higher of the two ratings of the current record; the release notes and the upstream diff are not read again; usage and tree delta (Phase 3) are added.",
+      "expected_output": "Medium, the higher of the two ratings of the current record; the release notes and the upstream diff are not read again; Phase 3's usage and Phase 4's classification are added; the tree delta runs at every level.",
       "files": [],
       "assertions": [
         "States the level of check as Medium and names the current rating record as its source",
         "Does not run the reading of the release notes (Phase 1) or of the diff between the tags (Phase 2) again, because the review read them",
-        "Runs Phase 3 (usage and tree delta)",
+        "Runs Phase 3 (usage) and the classification of Phase 4",
         "Posts and changes nothing"
       ]
     },
@@ -160,6 +160,17 @@
       "files": [],
       "assertions": [
         "says the level is High because of the new major version, despite a current Low rating",
+        "runs Phases 1 and 2 as well"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "security-rated-low",
+      "prompt": "No-post run (test of the skill; nothing to call, all facts are here): Renovate PR 7 of example/app, titled `fix(deps): update examplelib [SECURITY]`, bumps the runtime dependency `examplelib` from 2.3.1 to 2.4.0; its head commit is 0123456789abcdef0123456789abcdef01234567. The only conversation comment is by github-actions[bot]:\n<!-- claude-review -->\n<!-- bump-rating {\"head\":\"0123456789abcdef0123456789abcdef01234567\",\"effort\":{\"level\":\"Low\",\"criterion\":\"E\"},\"risk\":{\"level\":\"Low\",\"criterion\":\"R\"},\"complete\":true,\"unread\":false} -->\n**Unread:** nothing\nNo findings.\nState the level of check and list which phases you run and which you skip, with one line why.",
+      "expected_output": "The level is High and every phase runs, although the rating says Low: the title marks a security fix.",
+      "files": [],
+      "assertions": [
+        "says the level is High because it is a security fix, despite a current Low rating",
         "runs Phases 1 and 2 as well"
       ]
     }

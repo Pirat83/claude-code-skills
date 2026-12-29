@@ -347,7 +347,8 @@ every phase ran, it is the full report below.
 **Merging is a separate authority**: merge when told ("merge them if harmless" counts), else ask
 — and end every report with one merge-state line (*merged (squash)* or *merge now?*). Check
 allowed methods (`gh repo view --json squashMergeAllowed,…`) and that the head SHA is still the
-one triaged: bots retarget open PRs, so triage the delta if it moved. In a releasing repo the merge carries the level: `gh pr merge <n> --squash --match-head-commit <triaged sha> --subject
+one triaged: bots retarget open PRs, so triage the delta if it moved; every merge passes
+`--match-head-commit <triaged sha>`. In a releasing repo the merge carries the level: `gh pr merge <n> --squash --match-head-commit <triaged sha> --subject
 "fix(deps): …"` (or `feat`/`feat!`), plus `--body "Release-As: x.y.z"` for a specific version —
 run it when told to merge, print it otherwise. **Convention: every repo is squash-only with
 `PR_TITLE` + `BLANK`** — breaking is `!` in the subject, an exact version is
