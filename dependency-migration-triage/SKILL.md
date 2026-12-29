@@ -74,12 +74,13 @@ except for the parts it names as unread, so Phases 1 and 2 are not repeated. Run
 | Level | Phases |
 |---|---|
 | Low | 0, 4 without its classification of usage sites, 8 |
-| Medium | also the usage of Phase 3, the classification of Phase 4, and the commands for after the merge |
+| Medium | also the usage of Phase 3, and the classification of Phase 4 |
 | High | also 5, and the full report of Phase 8 |
 
 The review reads upstream, not this repo. So **at every level** these run too: from Phase 3 the
 co-declared pairs, the couplings no bot sees, the search for the old version and the tree delta;
-from Phase 5 the proof that the check ran the new version; and Phase 9 after the merge.
+from Phase 5 the proof that the check ran the new version; and Phase 9 after the merge, with its commands written
+in Phase 8.
 
 **Unread parts.** Unless `unread` is false, the review did not read all of upstream; its
 `**Unread:**` line names the parts. Read those first, before the phases of the table, with the
