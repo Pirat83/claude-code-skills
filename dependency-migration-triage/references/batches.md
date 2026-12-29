@@ -33,7 +33,8 @@ Then group:
 
 ## 2. Triage each distinct dependency once
 
-Run the phases of the group's highest level of check once per group, not once per PR.
+Run, once per group and not once per PR, every phase that any member requires: one member without a
+current rating means every phase for the group. The unread parts of each member are read.
 
 **A shared change fanned out across repos.** Triage the upstream range once, completely — and
 remember that a digest range is a bump that can *contain* bumps: one range carried a new `gh`

@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- `dependency-migration-triage`: the level of check comes from the bump's effort and risk rating by a review bot (the higher of the two); the light/standard/deep table is gone. The rating counts only from the record right after the review's marker, on the pull request's current head; without one, or when the review was incomplete, every phase runs. Upstream parts the review left unread are read first and raise the level when they show more.
+- `dependency-migration-triage`: the level of check comes from the bump's effort and risk rating by a review bot (the higher of the two); the light/standard/deep table is gone. The rating counts only from the record right after the review's marker, on the pull request's current head; without one, or when the review was incomplete, every phase runs. Upstream parts the review left unread are read first and raise the level to High when they show more. The repo checks the review cannot make (coupled pins, the old-version search, the tree delta, proof that CI ran the new version, the check after the merge) run at every level.
 - `dependency-migration-triage`: every rated bump still gets the checks no bot or review does (stale file, governing lockfile, bot visibility, held and late bumps).
 
 ### Removed
